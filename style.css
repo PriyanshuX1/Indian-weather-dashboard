@@ -1,0 +1,211 @@
+/* General Body */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: background 1s ease;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(to bottom, #ffe47a, #ffb347); /* default morning */
+}
+
+.container {
+  width: 90%;
+  max-width: 700px;
+  margin-top: 50px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 2;
+}
+
+.input-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 12px;
+  width: 60%;
+  border-radius: 25px 0 0 25px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 0 25px 25px 0;
+  border: none;
+  background: #ff7e5f;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #feb47b;
+  transform: scale(1.05);
+}
+
+.top-cities {
+  margin-bottom: 20px;
+}
+
+.top-cities button {
+  margin: 5px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.top-cities button:hover {
+  background: rgba(255,255,255,0.6);
+  transform: scale(1.1);
+}
+
+.weather-card {
+  background: rgba(255,255,255,0.2);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: all 0.5s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.weather-card h2 {
+  margin: 0 0 15px 0;
+  font-size: 28px;
+}
+
+.weather-card p {
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+/* Time-based backgrounds */
+body.morning {
+  background: linear-gradient(to bottom, #ffe47a, #ffb347);
+}
+
+body.afternoon {
+  background: linear-gradient(to bottom, #fddb92, #d1fdff);
+}
+
+body.evening {
+  background: linear-gradient(to bottom, #f85032, #e73827);
+}
+
+body.night {
+  background: #0a0a2a;
+}
+
+/* Sun / Moon effects */
+body.morning::before,
+body.afternoon::before,
+body.evening::before,
+body.night::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+body.morning::before {
+  top: 100%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+  animation: rise 5s ease forwards;
+}
+
+@keyframes rise {
+  0% { top: 100%; opacity: 0; }
+  100% { top: 10%; opacity: 1; }
+}
+
+body.afternoon::before {
+  top: 15%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #FFF200 0%, transparent 70%);
+}
+
+body.evening::before {
+  top: 10%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, #FF4500 0%, transparent 70%);
+  animation: set 5s ease forwards;
+}
+
+@keyframes set {
+  0% { top: 10%; opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Night: Moon and Stars */
+body.night::before {
+  top: 15%;
+  left: 80%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, transparent 70%);
+}
+
+.night-star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Optional Rain effect */
+body.rain::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255,255,255,0.2) 0 2px,
+    transparent 2px 6px
+  );
+  background-size: 2px 10px;
+  animation: rain 0.5s linear infinite;
+}
+
+@keyframes rain {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+/* Twinkle animation for stars */
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
